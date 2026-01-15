@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home | Fruitables</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+body{background:#f3f6f8;color:#333}
+
+/* NAVBAR */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:#fff;padding:16px 60px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+.nav-left{display:flex;align-items:center;gap:40px}
+.logo{font-size:26px;font-weight:700;color:#6dbf1d}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul li{font-size:15px;font-weight:600;cursor:pointer;position:relative}
+nav ul li::after{
+ content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:#6dbf1d;transition:.3s
+}
+nav ul li:hover::after{width:100%}
+
+/* SEARCH */
+.search-bar{position:relative}
+.search-bar input{
+ padding:10px 45px 10px 18px;
+ border-radius:25px;border:1px solid #ddd;
+ width:200px;
+}
+.search-bar button{
+ position:absolute;right:5px;top:5px;
+ background:#6dbf1d;color:#fff;
+ border:none;border-radius:50%;
+ width:30px;height:30px;cursor:pointer
+}
+
+/* USER */
+.user-info{display:flex;align-items:center;gap:10px;font-weight:600}
+.user-info img{width:32px;height:32px;border-radius:50%}
+.user-info button{
+ background:#6dbf1d;color:#fff;border:none;
+ padding:6px 14px;border-radius:20px;
+ cursor:pointer;font-weight:600;
+}
+
+/* HERO */
+.hero{
+ height:60vh;
+ background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.3)),
+ url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200");
+ background-size:cover;background-position:center;
+ display:flex;align-items:center;padding:0 80px;color:#fff
+}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero span{color:#7CFF00}
+.hero p{font-size:18px;margin-bottom:25px}
+.hero button{
+ background:#7CFF00;border:none;
+ padding:14px 35px;border-radius:30px;
+ font-size:16px;font-weight:600;cursor:pointer
+}
+
+/* FILTER */
+.filter-buttons{
+ display:flex;gap:15px;
+ padding:30px 80px
+}
+.filter-buttons button{
+ padding:10px 22px;border-radius:25px;
+ border:1px solid #6dbf1d;
+ background:#fff;color:#6dbf1d;
+ font-weight:600;cursor:pointer
+}
+.filter-buttons button.active{
+ background:#6dbf1d;color:#fff
+}
+
+/* PRODUCTS */
+.products{
+ display:flex;
+ flex-wrap:wrap;
+ gap:25px;
+ padding:0 80px 50px;
+}
+.product-card{
+ background:#fff;border-radius:18px;
+ box-shadow:0 10px 25px rgba(0,0,0,.08);
+ padding:20px;text-align:center;
+ width:200px;
+}
+.product-card img{
+ width:100%;
+ height:160px;
+ object-fit:cover;
+ border-radius:12px;
+ display:block;
+}
+.price{color:#6dbf1d;font-weight:700}
+.product-card button{
+ margin-top:10px;
+ background:#6dbf1d;color:#fff;
+ border:none;padding:8px 18px;
+ border-radius:25px;cursor:pointer
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="nav-left">
+  <div class="logo">Fruitables</div>
+  <ul>
+   <li onclick="goHome()">Home</li>
+   <li onclick="goShop()">Shop</li>
+   <li onclick="goCart()">Cart</li>
+   <li onclick="goCheckout()">Checkout</li>
+   <li onclick="goOrders()">Orders</li>
+   <li onclick="goContact()">Contact</li>
+  </ul>
+
+  <div class="search-bar">
+   <input id="searchInput" placeholder="Search..." onkeyup="applySearch()">
+   <button onclick="applySearch()">🔍</button>
+  </div>
+ </div>
+
+ <!-- USER -->
+ <div class="user-info" id="navUserInfo"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div>
+  <h1>Fresh <span>Organic</span> Food</h1>
+  <p>Delivered straight from farms</p>
+  <button onclick="goShop()">Shop Now</button>
+ </div>
+</section>
+
+<!-- FILTER -->
+<div class="filter-buttons">
+ <button class="active" onclick="filterProducts('all',this)">All</button>
+ <button onclick="filterProducts('fruit',this)">Fruits</button>
+ <button onclick="filterProducts('vegetable',this)">Vegetables</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="productGrid"></section>
+
+<!-- FOOTER -->
+<footer style="background:#6dbf1d;color:#fff;text-align:center;padding:40px">
+ <p>"Fresh fruits, fresh ideas"</p>
+ <p>&copy; 2026 Fruitables</p>
+</footer>
+
+<script>
+/* NAVIGATION */
+function goHome(){location.href="index.html"}
+function goShop(){location.href="shop.html"}
+function goCart(){location.href="cart.html"}
+function goCheckout(){location.href="checkout.html"}
+function goOrders(){location.href="orders.html"}
+function goContact(){location.href="contact.html"}
+function goLogin(){location.href="login.html"}
+
+/* USER */
+let user=localStorage.getItem("user")
+const nav=document.getElementById("navUserInfo")
+if(user){
+ nav.innerHTML=`<img src="https://i.pravatar.cc/32?u=${user}"><span>${user}</span>`
+}else{
+ nav.innerHTML=`<button onclick="goLogin()">Guest</button>`
+}
+
+/* PRODUCTS */
+const products=[
+ {name:"Apple",type:"fruit",price:120,img:"https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg"},
+ {name:"Banana",type:"fruit",price:60,img:"https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg"},
+ {name:"Orange",type:"fruit",price:90,img:"https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg"},
+ {name:"Mango",type:"fruit",price:150,img:"https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg"},
+ {name:"Tomato",type:"vegetable",price:40,img:"https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg"},
+ {name:"Potato",type:"vegetable",price:35,img:"https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg"},
+]
+
+const grid=document.getElementById("productGrid")
+
+/* DISPLAY PRODUCTS */
+function displayProducts(list){
+ grid.innerHTML=""
+ list.forEach(p=>{
+  const card=document.createElement("div")
+  card.className="product-card"
+  card.innerHTML=`
+   <img src="${p.img}" alt="${p.name}">
+   <h3>${p.name}</h3>
+   <p class="price">₹${p.price}/kg</p>
+   <button>Add to Cart</button>
+  `
+  grid.appendChild(card)
+ })
+}
+
+/* INITIAL DISPLAY */
+displayProducts(products)
+
+/* FILTER */
+function filterProducts(type,btn){
+ document.querySelectorAll(".filter-buttons button").forEach(b=>b.classList.remove("active"))
+ btn.classList.add("active")
+ if(type==="all") displayProducts(products)
+ else displayProducts(products.filter(p=>p.type===type))
+}
+
+/* SEARCH */
+function applySearch(){
+ const input=document.getElementById("searchInput").value.toLowerCase()
+ const filtered=products.filter(p=>p.name.toLowerCase().includes(input))
+ displayProducts(filtered)
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | Fruitables</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+ margin:0;padding:0;
+ box-sizing:border-box;
+ font-family:"Segoe UI",Arial,sans-serif
+}
+body{background:#f3f6f8;color:#333}
+
+/* NAVBAR */
+nav{
+ position:sticky;top:0;z-index:100;
+ background:#fff;padding:16px 60px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+.nav-left{display:flex;align-items:center;gap:40px}
+.logo{font-size:26px;font-weight:700;color:#6dbf1d}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul li{
+ font-size:15px;font-weight:600;
+ cursor:pointer;position:relative
+}
+nav ul li::after{
+ content:"";position:absolute;
+ left:0;bottom:-6px;
+ width:0;height:2px;
+ background:#6dbf1d;transition:.3s
+}
+nav ul li:hover::after{width:100%}
+
+/* USER */
+.user-info{
+ display:flex;align-items:center;
+ gap:10px;font-weight:600
+}
+.user-info img{
+ width:32px;height:32px;
+ border-radius:50%
+}
+
+/* PAGE TITLE */
+.page-title{
+ padding:40px 80px 10px;
+ font-size:28px;font-weight:700
+}
+
+/* CART SUMMARY */
+.cart-summary{
+ padding:20px 80px;
+ margin-bottom:30px;
+ background:#fff;
+ border-radius:15px;
+ box-shadow:0 8px 20px rgba(0,0,0,.08)
+}
+.cart-item{
+ display:flex;justify-content:space-between;
+ padding:10px 0;
+ border-bottom:1px solid #ddd
+}
+.cart-item:last-child{border-bottom:none}
+.cart-item b{font-weight:600}
+.total-box{
+ text-align:right;
+ font-size:20px;
+ font-weight:700;
+ margin-top:15px
+}
+
+/* SHIPPING FORM */
+.shipping{
+ background:#fff;
+ padding:30px 80px;
+ border-radius:15px;
+ box-shadow:0 8px 20px rgba(0,0,0,.08)
+}
+.shipping input, .shipping textarea{
+ width:100%;
+ padding:10px 15px;
+ margin:10px 0;
+ border-radius:8px;
+ border:1px solid #ddd;
+ font-size:14px
+}
+.shipping button{
+ padding:12px 25px;
+ background:#6dbf1d;
+ color:#fff;
+ border:none;
+ border-radius:25px;
+ cursor:pointer;
+ font-weight:600;
+ margin-top:15px
+}
+.empty{
+ text-align:center;
+ padding:60px;
+ font-size:20px;
+ color:#777
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="nav-left">
+  <div class="logo">Fruitables</div>
+  <ul>
+   <li onclick="goHome()">Home</li>
+   <li onclick="goShop()">Shop</li>
+   <li onclick="goCart()">Cart</li>
+   <li onclick="goCheckout()">Checkout</li>
+   <li onclick="goOrders()">Orders</li>
+   <li onclick="goContact()">Contact</li>
+  </ul>
+ </div>
+
+ <div class="user-info" id="navUserInfo"></div>
+</nav>
+
+<h2 class="page-title">Checkout</h2>
+
+<section class="cart-summary" id="cartSummary"></section>
+
+<section class="shipping" id="shippingForm">
+ <h3>Shipping Details</h3>
+ <input type="text" id="name" placeholder="Full Name">
+ <input type="text" id="address" placeholder="Address">
+ <input type="text" id="city" placeholder="City">
+ <input type="text" id="pincode" placeholder="Pincode">
+ <input type="text" id="phone" placeholder="Phone Number">
+ <textarea id="note" placeholder="Additional Note (optional)"></textarea>
+ <button onclick="placeOrder()">Place Order</button>
+</section>
+
+<script>
+/* NAVIGATION */
+function goHome(){location.href="index.html"}
+function goShop(){location.href="shop.html"}
+function goCart(){location.href="cart.html"}
+function goCheckout(){location.href="checkout.html"}
+function goOrders(){location.href="orders.html"}
+function goContact(){location.href="contact.html"}
+
+/* USER */
+let user = localStorage.getItem("user")
+const nav = document.getElementById("navUserInfo")
+
+if(user){
+ nav.innerHTML=`<img src="https://i.pravatar.cc/32?u=${user}">
+ <span>${user}</span>`
+}else{
+ nav.innerHTML=`<span>Guest</span>`
+}
+
+/* CART */
+let cart=JSON.parse(localStorage.getItem("cart"))||[]
+const summary=document.getElementById("cartSummary")
+
+function showCartSummary(){
+ summary.innerHTML=""
+ if(cart.length==0){
+  summary.innerHTML=`<div class="empty">Your cart is empty 🛒</div>`
+  document.getElementById("shippingForm").style.display="none"
+  return
+ }
+ document.getElementById("shippingForm").style.display="block"
+ let total=0
+ cart.forEach(p=>{
+  total+=p.price*p.qty
+  summary.innerHTML+=`
+   <div class="cart-item">
+    <span>${p.name} x ${p.qty}</span>
+    <b>₹${p.price*p.qty}</b>
+   </div>
+  `
+ })
+ summary.innerHTML+=`<div class="total-box">Total: ₹${total}</div>`
+}
+
+showCartSummary()
+
+/* PLACE ORDER */
+function placeOrder(){
+ let name=document.getElementById("name").value.trim()
+ let address=document.getElementById("address").value.trim()
+ let city=document.getElementById("city").value.trim()
+ let pincode=document.getElementById("pincode").value.trim()
+ let phone=document.getElementById("phone").value.trim()
+
+ if(!name||!address||!city||!pincode||!phone){
+  alert("Please fill all required fields!")
+  return
+ }
+
+ let orders=JSON.parse(localStorage.getItem("orders"))||[]
+ orders.push({
+  user: user||"Guest",
+  items: cart,
+  shipping: {name,address,city,pincode,phone},
+  date: new Date().toLocaleString()
+ })
+
+ localStorage.setItem("orders",JSON.stringify(orders))
+ localStorage.removeItem("cart")
+
+ alert("Order placed successfully!")
+
+ /* REDIRECT */
+ location.href="orders.html"
+}
+</script>
+
+</body>
+</html>

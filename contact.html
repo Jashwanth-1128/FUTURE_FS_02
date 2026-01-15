@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact | Fruitables</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  background:#f3f6f8;
+  color:#333;
+}
+
+/* NAVBAR */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#fff;
+  padding:16px 60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+.nav-left{display:flex;align-items:center;gap:40px}
+.logo{font-size:26px;font-weight:700;color:#6dbf1d}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul li{
+  font-size:15px;font-weight:600;
+  cursor:pointer;position:relative
+}
+nav ul li::after{
+  content:"";position:absolute;
+  left:0;bottom:-6px;
+  width:0;height:2px;
+  background:#6dbf1d;transition:.3s
+}
+nav ul li:hover::after{width:100%}
+
+/* USER */
+.user-info{
+  display:flex;align-items:center;
+  gap:10px;font-weight:600
+}
+.user-info img{
+  width:32px;height:32px;
+  border-radius:50%
+}
+
+/* PAGE TITLE */
+.page-title{
+  padding:40px 80px 20px;
+  font-size:28px;font-weight:700
+}
+
+/* CONTACT IMAGE */
+.contact-image{
+  text-align:center;
+  margin:30px 0;
+}
+.contact-image img{
+  max-width:100%;
+  height:auto;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* CONTACT FORM */
+.contact-form{
+  max-width:600px;
+  margin:20px auto 60px;
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+.contact-form h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#6dbf1d;
+}
+.contact-form input, .contact-form textarea{
+  width:100%;
+  padding:12px 15px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:14px;
+}
+.contact-form button{
+  display:block;
+  margin:20px auto 0;
+  padding:10px 25px;
+  background:#6dbf1d;
+  color:#fff;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+.contact-form button:hover{
+  background:#5aa314;
+}
+.img{
+    display: block;                 
+    margin: 30px auto;
+    max-width: 100%;                
+    height: 250px;                  
+    object-fit: cover;              
+    border-radius: 15px;            
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+/* ===== CONTACT FORM STYLING ===== */
+form {
+  max-width: 500px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+form h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #6dbf1d;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form textarea:focus {
+  border-color: #6dbf1d;
+  box-shadow: 0 0 5px rgba(109, 191, 29, 0.3);
+}
+
+form button[type="submit"] {
+  background: #6dbf1d;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+  background: #57a019;
+  transform: translateY(-2px);
+}
+
+/* HIDDEN BOT CHECK */
+form input[name="botcheck"] {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <div class="logo">Fruitables</div>
+    <ul>
+      <li onclick="goHome()">Home</li>
+      <li onclick="goShop()">Shop</li>
+      <li onclick="goCart()">Cart</li>
+      <li onclick="goCheckout()">Checkout</li>
+      <li onclick="goOrders()">Orders</li>
+      <li onclick="goContact()">Contact</li>
+    </ul>
+  </div>
+  <div class="user-info" id="navUserInfo"></div>
+</nav>
+
+<h2 class="page-title">Contact Us</h2>
+
+<!-- VEGETABLE IMAGE -->
+<img class="img" src="https://cdn.britannica.com/17/196817-050-6A15DAC3/vegetables.jpg" alt="Veg" height="250">
+
+<!-- CONTACT FORM -->
+<form action="https://api.web3forms.com/submit" method="POST">
+
+    <!-- Replace with your Access Key -->
+    <input type="hidden" name="access_key" value="6d7f5e32-f7bf-4309-9af6-401f11815eb9">
+
+    <!-- Form Inputs. Each input must have a name="" attribute -->
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="email" required>
+    <textarea name="message" placeholder="message" required></textarea>
+
+    <!-- Honeypot Spam Protection -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+    <!-- Custom Confirmation / Success Page -->
+    <!-- <input type="hidden" name="redirect" value="https://mywebsite.com/thanks.html"> -->
+
+    <button type="submit">Submit Form</button>
+
+</form>
+
+<!-- FOOTER -->
+<footer style="background:#6dbf1d;color:#fff;text-align:center;padding:40px">
+  <p>"Fresh fruits, fresh ideas"</p>
+  <p>&copy; 2026 Fruitables</p>
+</footer>
+
+<script>
+/* NAVIGATION */
+function goHome(){location.href="index.html"}
+function goShop(){location.href="shop.html"}
+function goCart(){location.href="cart.html"}
+function goCheckout(){location.href="checkout.html"}
+function goOrders(){location.href="orders.html"}
+function goContact(){location.href="contact.html"}
+
+/* USER */
+if(user){
+  nav.innerHTML=`<img src="https://i.pravatar.cc/32?u=${user}"> <span>${user}</span>`
+}else{
+  nav.innerHTML=`<span>Guest</span>`
+}
+
+/* CONTACT FORM FUNCTION */
+function submitForm(){
+  const name=document.getElementById("name").value
+  const email=document.getElementById("email").value
+  const subject=document.getElementById("subject").value
+  const message=document.getElementById("message").value
+
+  if(name && email && subject && message){
+    // Normally here you would send data to server
+    alert("Thank you! Your message has been sent.") // optional, can remove if needed
+    document.getElementById("name").value=""
+    document.getElementById("email").value=""
+    document.getElementById("subject").value=""
+    document.getElementById("message").value=""
+  } else {
+    alert("Please fill all fields!")
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Orders | Fruitables</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+ margin:0;padding:0;
+ box-sizing:border-box;
+ font-family:"Segoe UI",Arial,sans-serif
+}
+body{background:#f3f6f8;color:#333}
+
+/* NAVBAR */
+nav{
+ position:sticky;top:0;z-index:100;
+ background:#fff;padding:16px 60px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+.nav-left{display:flex;align-items:center;gap:40px}
+.logo{font-size:26px;font-weight:700;color:#6dbf1d}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul li{
+ font-size:15px;font-weight:600;
+ cursor:pointer;position:relative
+}
+nav ul li::after{
+ content:"";position:absolute;
+ left:0;bottom:-6px;
+ width:0;height:2px;
+ background:#6dbf1d;transition:.3s
+}
+nav ul li:hover::after{width:100%}
+
+/* USER */
+.user-info{
+ display:flex;align-items:center;
+ gap:10px;font-weight:600
+}
+.user-info img{
+ width:32px;height:32px;
+ border-radius:50%
+}
+
+/* PAGE TITLE */
+.page-title{
+ padding:40px 80px 10px;
+ font-size:28px;font-weight:700
+}
+
+/* ORDERS LIST */
+.orders-container{
+ padding:20px 80px 50px;
+ display:flex;
+ flex-direction:column;
+ gap:25px;
+}
+.order-card{
+ background:#fff;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+.order-card h4{margin-bottom:10px;font-weight:600}
+.order-items{
+ margin:10px 0;
+ border-top:1px solid #ddd;
+ border-bottom:1px solid #ddd;
+}
+.order-items div{
+ display:flex;
+ justify-content:space-between;
+ padding:8px 0;
+}
+.order-total{
+ text-align:right;
+ font-weight:700;
+ margin-top:10px;
+}
+.empty{
+ text-align:center;
+ padding:60px;
+ font-size:20px;
+ color:#777
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="nav-left">
+  <div class="logo">Fruitables</div>
+  <ul>
+   <li onclick="goHome()">Home</li>
+   <li onclick="goShop()">Shop</li>
+   <li onclick="goCart()">Cart</li>
+   <li onclick="goCheckout()">Checkout</li>
+   <li onclick="goOrders()">Orders</li>
+   <li onclick="goContact()">Contact</li>
+  </ul>
+ </div>
+
+ <div class="user-info" id="navUserInfo"></div>
+</nav>
+
+<h2 class="page-title">My Orders</h2>
+
+<section class="orders-container" id="ordersContainer"></section>
+
+<script>
+/* NAVIGATION */
+function goHome(){location.href="index.html"}
+function goShop(){location.href="shop.html"}
+function goCart(){location.href="cart.html"}
+function goCheckout(){location.href="checkout.html"}
+function goOrders(){location.href="orders.html"}
+function goContact(){location.href="contact.html"}
+
+/* USER */
+let user = localStorage.getItem("user")
+const nav = document.getElementById("navUserInfo")
+
+if(user){
+ nav.innerHTML=`<img src="https://i.pravatar.cc/32?u=${user}">
+ <span>${user}</span>`
+}else{
+ nav.innerHTML=`<span>Guest</span>`
+}
+
+/* ORDERS */
+const orders = JSON.parse(localStorage.getItem("orders")) || []
+const container = document.getElementById("ordersContainer")
+
+function showOrders(){
+ container.innerHTML=""
+
+ if(orders.length==0){
+  container.innerHTML=`<div class="empty">No orders placed yet 🛒</div>`
+  return
+ }
+
+ orders.forEach((order,i)=>{
+  let total=0
+  let itemsHTML=""
+
+  order.items.forEach(p=>{
+   total += p.price * p.qty
+   itemsHTML += `
+    <div>
+     <span>${p.name} x ${p.qty}</span>
+     <b>₹${p.price * p.qty}</b>
+    </div>
+   `
+  })
+
+  container.innerHTML += `
+   <div class="order-card">
+    <h4>Order #${i+1} | ${order.user} | ${order.date}</h4>
+    <div class="order-items">${itemsHTML}</div>
+    <div class="order-total">Total: ₹${total}</div>
+   </div>
+  `
+ })
+}
+
+showOrders()
+</script>
+
+</body>
+</html>
